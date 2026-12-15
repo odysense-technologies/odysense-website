@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { ORG_ID, WEBSITE_ID } from "@/lib/schema";
 import { type Locale } from "@/lib/i18n";
 import { navData } from "@/lib/content";
+import { preload } from "react-dom";
 
 /**
  * The <html> document shared by the English and Arabic root layouts (app/(en)/layout.tsx and
@@ -87,22 +88,18 @@ const websiteSchema = {
 };
 
 
-const FONTS: Record<Locale, string> = {
-  en: "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap",
-  ar: "https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap",
+/** Self-hosted fonts (@font-face in globals.css). Preload the files the first screen needs in each language. */
+const PRELOAD_FONTS: Record<Locale, string[]> = {
+  en: ["/fonts/instrument-sans-latin-wght-normal.woff2", "/fonts/instrument-serif-latin-400-italic.woff2"],
+  ar: ["/fonts/tajawal-arabic-700-normal.woff2", "/fonts/tajawal-arabic-400-normal.woff2"],
 };
 
 export function RootShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   const nav = navData(locale);
+  for (const href of PRELOAD_FONTS[locale]) preload(href, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
   return (
     <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"}>
       <head>
-        {/* TODO: switch to next/font/local with self-hosted files for zero-request font loading. */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href={FONTS[locale]} rel="stylesheet" />
-        {/* English pages only need Tajawal for the "العربية" language switch: load just those glyphs */}
-        {locale === "en" && <link href={`https://fonts.googleapis.com/css2?family=Tajawal:wght@500&text=${encodeURIComponent("العربية")}&display=swap`} rel="stylesheet" />}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
