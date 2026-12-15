@@ -499,7 +499,7 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
    Clutch, DesignRush, Crunchbase. Add LinkedIn and the Google Business Profile once the owner confirms
    the URLs. Google Search Console is verified through the `verification.google`
    meta tag in `layout.tsx`.
-7. **Blog:** the article count was 42 on 2026-11-13 (36 on 2026-10-09); verify against `lib/blog.ts`. The target cadence
+7. **Blog:** the article count was 48 on 2026-12-15 (42 on 2026-11-13); verify against `lib/blog.ts`. The target cadence
    is two new articles a month, each targeting a real Qatar/GCC query and linking to its service page.
    Current topic clusters:
    - website and e-commerce cost
@@ -520,6 +520,8 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
    - website maintenance, site speed, app vs web app, cash on delivery (2026-11-13)
    - .qa domain rules from 22 Oct 2026 (hedged, registrar-sourced; the registry's full guidelines were not yet
      published, so re-check against domains.qa when updating) and the MoPH booth article
+   - buying-intent articles (2026-12-15), each aimed at a query already showing impressions at positions 9–30:
+     restaurant websites, Arabic SEO, choosing a software company, iOS apps, payment gateway approval, Magento migration
 8. **AI search and indexing** (`docs/indexing.md`): all search, answer and training crawlers are allowed;
    `/llms.txt` is generated from `lib/`; IndexNow runs after every production deploy. Never delete
    `public/fef5c264e59917ec1437b4d43bce08f0.txt` (the IndexNow key file).
@@ -528,7 +530,12 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 10. **Service pages** carry 250–350 words of long-form `sections` (who it's for, how it runs, pricing)
    plus FAQs and a "Related reading" block fed by posts whose `relatedService` points at the page. The
    mobile app page carries more (~550 words, 2026-10-29) to compete for "mobile app development company qatar".
-11. **Search Console snapshot (2026-10-29, 90 days):** ~8k impressions, ~60 clicks; every key page indexed.
+11. **Search Console snapshot (2026-12-13, 90 days):** ~40k impressions, ~380 clicks; every key page and article indexed.
+   ~85% of clicks come from `whatsapp-new-features` (global, informational, few leads). Buying queries are ~3k impressions
+   and mostly rank 20–30: mobile app company (22–26), custom software company (23), web design qatar (24), payment
+   gateway qatar (26), restaurant website design doha (29). Closest to page 1: ecommerce development company qatar (12),
+   ios app development company qatar (8.8), shopify development company in qatar (8.8, on the homepage).
+   Earlier snapshot (2026-10-29, 90 days): ~8k impressions, ~60 clicks; every key page indexed.
    The WhatsApp new-features article drives most impressions ("whatsapp new features 2026", "latest update
    <month> 2026"): refresh `whatsapp-new-features` in `lib/blog.ts` monthly with Meta-sourced updates and bump
    `updated`. Mobile app (pos ~26–45) and software (pos ~26) pages are the main ranking gaps; Arabic queries

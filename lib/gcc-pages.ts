@@ -589,7 +589,7 @@ export const gccPages: GccPage[] = [
     crumb: "Shopify",
     title: "Shopify development",
     titleAccent: "in the GCC.",
-    metaTitle: "Shopify Development in the GCC",
+    metaTitle: "Shopify Development in Qatar & the GCC",
     metaDescription:
       "Shopify stores for brands in Qatar, Saudi Arabia and the GCC: custom themes, local gateways, Arabic, migrations, and an honest view of when Shopify fits.",
     lede:

@@ -2807,6 +2807,454 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "restaurant-website-design-qatar",
+    metaTitle: "Restaurant Website Design in Qatar: Guide",
+    title: "Restaurant website design in Qatar: what to include so guests book, order and find you",
+    description:
+      "What a restaurant or café website in Doha needs in 2026: a menu that works on phones, ordering and reservations, Arabic and English, Google Maps and WhatsApp, and what it costs.",
+    date: "2026-12-15",
+    category: "Web design",
+    minutes: 7,
+    relatedService: { label: "Website design in Qatar", href: "/website-design-company-in-qatar" },
+    image: { src: "/images/qflow-cafe.webp", alt: "A guest ordering from her phone at a cafe table", w: 900, h: 1200 },
+    relatedPosts: ["qr-code-ordering-restaurants-qatar", "restaurant-delivery-aggregators-one-screen", "google-business-profile-qatar"],
+    sections: [
+      {
+        ps: [
+          "The short answer: a restaurant website in Qatar should load fast on a phone and show five things within a tap: the menu as real text (not a PDF), your location on Google Maps, opening hours, a WhatsApp or call button, and a way to order or book. Build it in Arabic and English, keep it in step with your Google Business Profile, and it becomes your best-converting marketing channel. A professionally designed restaurant site in Qatar typically costs QAR 2,000–10,000 depending on pages and features.",
+          "Most guests find a restaurant on Google Maps, Instagram or a delivery app, then check the website before deciding. That visit lasts seconds, on a phone, often in the car. Here's what the site needs to win it.",
+        ],
+      },
+      {
+        h: "The five things every restaurant site needs",
+        list: [
+          "A real menu: dishes, short descriptions and prices as text on the page, with photos for the signature items. PDF menus are slow on phones, hard to read and invisible to search engines.",
+          "Location and directions: an embedded map, the area name people actually use, parking notes, and one tap to open Google Maps.",
+          "Opening hours, kept current: including Ramadan and public holiday hours, which are exactly when guests check.",
+          "One-tap contact: a WhatsApp button and a call button, visible on every page.",
+          "A clear next step: book a table, order for pickup or delivery, or both.",
+        ],
+      },
+      {
+        h: "Ordering: your own, the apps, or both",
+        ps: [
+          "Delivery apps bring reach, but every order pays a commission and the customer relationship stays with the app. Many restaurants keep the apps for discovery and add their own ordering for regulars: pickup and delivery through the website, and QR ordering at the table.",
+          "QFlow, our restaurant platform, covers that side: QR ordering and bill splitting at the table, a POS and kitchen display, and Talabat, Snoonu, Rafeeq and Keeta orders brought into one screen. The website then links straight to your own ordering instead of sending every guest to an app.",
+        ],
+      },
+      {
+        h: "Reservations that guests actually use",
+        ps: [
+          "If you take bookings, make it possible in under a minute: date, time, party size, name and mobile number, with a confirmation on WhatsApp or SMS. For busy venues, a table-booking app can go further; QSeat, a client app we built, lets diners pick their table on a live floor plan and check in with a QR code.",
+        ],
+      },
+      {
+        h: "Arabic and English, done properly",
+        ps: [
+          "Guests in Qatar search in both languages. A bilingual site needs its own Arabic pages with a proper right-to-left layout, dish names that read naturally in each language, and both versions linked so Google shows the right one. Machine-translated menus read badly to native speakers; it's worth having a native writer check them.",
+        ],
+      },
+      {
+        h: "Get found on Google and Maps",
+        list: [
+          "Keep your name, address, phone and hours identical on the website and your Google Business Profile.",
+          "Add restaurant structured data (cuisine, address, hours, menu link) so search engines understand the page.",
+          "Write a short page for each branch if you have more than one, with its own map and hours.",
+          "Ask happy guests for Google reviews, and reply to them.",
+          "Use real photos of your food and space. Stock images make a restaurant look like everywhere else.",
+        ],
+      },
+      {
+        h: "Mistakes we see often",
+        list: [
+          "A homepage video or slideshow that takes seconds to load before the menu appears.",
+          "Prices missing or out of date, which sends guests to the delivery app instead.",
+          "An Instagram feed embedded at the top, pushing the menu and contact details down.",
+          "No way to contact the restaurant without scrolling to the footer.",
+        ],
+      },
+      {
+        h: "Build it with us",
+        ps: [
+          "Odysense designs bilingual restaurant and café websites in Qatar, with ordering, reservations and WhatsApp built in, and QFlow for the operation behind them. Book a free consultation and we'll show you what your site needs and quote it as a fixed price.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "arabic-seo-qatar",
+    metaTitle: "Arabic SEO in Qatar: How to Rank in Arabic",
+    title: "Arabic SEO in Qatar: how to rank when your customers search in Arabic",
+    description:
+      "How to get an Arabic website or the Arabic pages of a bilingual site ranking in Qatar and the GCC: structure, hreflang, Arabic keyword research, content and local signals.",
+    date: "2026-12-15",
+    category: "SEO",
+    minutes: 8,
+    relatedService: { label: "SEO services in Qatar", href: "/digital-marketing-agency-qatar/seo-services-qatar" },
+    image: { src: "/images/svc-marketing.webp", alt: "A woman reviewing a wall of sticky notes and charts", w: 1200, h: 675 },
+    relatedPosts: ["bilingual-arabic-english-website-guide", "seo-in-qatar-how-businesses-get-found", "google-business-profile-qatar"],
+    sections: [
+      {
+        ps: [
+          "The short answer: to rank in Arabic in Qatar you need real Arabic pages on their own URLs, linked to their English versions with hreflang, written by a native speaker around the words people actually type, and backed by the same local signals as your English site: a complete Google Business Profile, consistent contact details and links from Qatari and Gulf sites. Translating your English pages word for word, or relying on a translation widget, rarely ranks.",
+          "Arabic search in the Gulf is less crowded than English for many business terms, so well-built Arabic pages can earn visibility faster. Here's how to do it properly.",
+        ],
+      },
+      {
+        h: "Give Arabic its own pages",
+        list: [
+          "Separate URLs for each language, for example /ar/ followed by the same path as the English page.",
+          "hreflang tags on both versions pointing to each other, plus an x-default, so Google shows Arabic searchers the Arabic page.",
+          "A right-to-left layout, Arabic titles and meta descriptions, and Arabic headings, not just Arabic body text.",
+          "Both languages listed in your XML sitemap.",
+          "A visible language switch on every page that goes to the same page in the other language, not to the homepage.",
+        ],
+      },
+      {
+        h: "Research Arabic keywords, don't translate them",
+        ps: [
+          "People rarely search in Arabic with the exact words a translator would choose. They mix formal Arabic and Gulf phrasing, use English brand and platform names, and spell the same word in different ways (for example with or without hamza, or ة written as ه). A few practical rules:",
+        ],
+        list: [
+          "Start from how customers talk on WhatsApp and the phone, then check those phrases in Google's suggestions and in Search Console.",
+          "Keep platform and product names in Latin script where people search that way: WooCommerce, Shopify, WhatsApp.",
+          "Cover the common variants naturally in the text instead of forcing one spelling everywhere.",
+          "Expect different winners: a service people search for in English may have a different Arabic phrase with more demand.",
+        ],
+      },
+      {
+        h: "Write for Arabic readers",
+        ps: [
+          "Arabic pages rank and convert when they read as if they were written in Arabic first. Use a native writer or editor, keep sentences clear, answer the question in the first lines, and adapt examples, prices and calls to action to the audience. Machine translation can help with a first draft but needs a native edit before it goes live.",
+        ],
+      },
+      {
+        h: "Local signals count in Arabic too",
+        list: [
+          "Add your Arabic business name and description to your Google Business Profile.",
+          "Keep the name, address and phone identical across the Arabic site, the English site and directories.",
+          "Earn links and mentions from Qatari and Gulf sites: partners, associations, clients and local press.",
+          "Collect Google reviews; reviews written in Arabic help Arabic-speaking customers decide.",
+        ],
+      },
+      {
+        h: "Measure the Arabic site separately",
+        ps: [
+          "In Google Search Console, filter performance by pages that contain /ar/ to see which Arabic queries bring impressions and clicks, and which pages sit just off the first page. Those are usually the quickest wins: improve the title, expand the answer and link to the page from related Arabic articles.",
+        ],
+      },
+      {
+        h: "Common mistakes",
+        list: [
+          "Arabic and English on the same URL, switched with a script, so Google indexes only one.",
+          "Arabic body text under English titles and headings.",
+          "Images with English text and no Arabic alternative.",
+          "Forms, error messages and buttons left in English on Arabic pages.",
+        ],
+      },
+      {
+        h: "Rank in both languages with us",
+        ps: [
+          "Odysense builds bilingual Arabic and English websites for businesses in Qatar and the GCC, and runs SEO in both languages. SEO is quoted per project, so request a callback and we'll review where your Arabic pages stand and what it would take to grow them.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "choose-software-development-company-qatar",
+    metaTitle: "Choosing a Software Development Company in Qatar",
+    title: "How to choose a software development company in Qatar: questions to ask before you sign",
+    description:
+      "A practical checklist for choosing a software or app development partner in Qatar: proof of delivery, who owns the code, how scope and budget work, support, security and red flags.",
+    date: "2026-12-15",
+    category: "Software",
+    minutes: 8,
+    relatedService: { label: "Software development in Qatar", href: "/software-development-company-qatar" },
+    image: { src: "/images/blog-agency-meeting.webp", alt: "A team discussing a website project around a laptop", w: 1200, h: 840 },
+    relatedPosts: ["custom-software-development-cost-qatar", "startup-mvp-development-qatar", "how-to-choose-web-design-company-qatar"],
+    sections: [
+      {
+        ps: [
+          "The short answer: choose a software company in Qatar that can show you products it has shipped and still runs, uses an in-house team, puts code ownership and accounts in your name in the contract, starts with a short discovery phase that fixes the scope and price of a first version, and commits to support after launch. At Odysense, custom software MVPs start from QAR 10,000, and we quote a fixed price once the scope is clear.",
+          "Most software projects that go wrong do so for reasons you can spot before signing: vague scope, unclear ownership, no plan for after launch. These questions help you find them.",
+        ],
+      },
+      {
+        h: "1. Can they show working software?",
+        ps: [
+          "Ask for live products, not mock-ups: apps you can download, portals you can log into on a demo account, systems with real users. Ask what the company built itself and what it outsourced, and who on the team will actually work on your project. A company that builds and runs its own products has to keep them working every day, which is a useful sign.",
+        ],
+      },
+      {
+        h: "2. Who owns the code and the accounts?",
+        list: [
+          "The source code and intellectual property should transfer to you on payment, in writing.",
+          "The code repository, cloud hosting, domain, app store accounts and third-party services should be in your company's name, with the developer added as a user.",
+          "Ask how you'd take the project to another team if you ever needed to, and what documentation you'd receive.",
+        ],
+      },
+      {
+        h: "3. How are scope and price set?",
+        ps: [
+          "A good partner starts with discovery: understanding the users, the workflow and the must-have features, then agreeing a first version small enough to launch and learn from. That first version should have a fixed price and a feature list both sides sign. Be cautious of open-ended hourly estimates for a whole product, or a price given before anyone has asked how your business works.",
+        ],
+      },
+      {
+        h: "4. How will you work together?",
+        list: [
+          "How often you'll see working software (weekly or fortnightly demos beat a big reveal at the end).",
+          "Who your day-to-day contact is, and whether they can discuss the business, not just the code.",
+          "Whether the team works in Arabic and English, if your users or staff need both.",
+          "How changes to the scope are priced and approved.",
+        ],
+      },
+      {
+        h: "5. What happens after launch?",
+        ps: [
+          "Software needs updates, security fixes, monitoring and small improvements. Ask for the support terms before you sign: response times, what's included each month, and the rate for new features. If the system handles customer data, ask how it's stored, backed up and protected, and check with your own advisers whether Qatar's personal data protection law or your sector's rules apply.",
+        ],
+      },
+      {
+        h: "Red flags",
+        list: [
+          "No live examples, only designs or screenshots.",
+          "Reluctance to put code ownership in the contract.",
+          "Accounts registered in the developer's name.",
+          "A full-product price with no discovery or written scope.",
+          "No answer on support after launch.",
+        ],
+      },
+      {
+        h: "Talk to a team that ships",
+        ps: [
+          "Odysense is a software company at Qatar Science & Technology Park. We build our own products, including WASL, QFlow and Store Portal, and client platforms such as QSeat, live on the App Store. Book a free consultation and we'll scope your first version with a fixed quote.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ios-app-development-qatar",
+    metaTitle: "iOS App Development in Qatar: Launch Guide",
+    title: "iOS app development in Qatar: what it takes to launch on the App Store",
+    description:
+      "Planning an iPhone app in Qatar? What it costs, the Apple accounts and documents you'll need, App Store review and privacy requirements, Arabic support, and how to plan the launch.",
+    date: "2026-12-15",
+    category: "Mobile apps",
+    minutes: 8,
+    relatedService: { label: "Mobile app development in Qatar", href: "/mobile-app-development-company-qatar" },
+    image: { src: "/images/svc-webdev.webp", alt: "A developer working on a laptop in a bright office", w: 1200, h: 675 },
+    relatedPosts: ["mobile-app-development-cost-qatar", "mobile-app-vs-web-app-qatar", "startup-mvp-development-qatar"],
+    sections: [
+      {
+        ps: [
+          "The short answer: launching an iPhone app from Qatar takes a clear first version, an Apple Developer Program membership in your company's name (USD 99 a year; organisations also need a D-U-N-S number), an app that meets Apple's review and privacy rules, and a launch plan. At Odysense, mobile apps start at QAR 15,000–20,000 for a first version, and we handle the build, testing and App Store submission with you.",
+          "Many Qatar businesses want an iPhone app because their customers carry iPhones. Here's what the path from idea to App Store looks like, and where projects usually lose time.",
+        ],
+      },
+      {
+        h: "Start with the first version",
+        ps: [
+          "Decide the few things the app must do well at launch: booking, ordering, tracking, loyalty, or a service your customers use every week. Everything else goes on a list for later versions. A focused first version reaches the App Store sooner, costs less and tells you what users actually want. If customers would only use it occasionally, compare it with a web app first; our guide to mobile app or web app covers that choice.",
+        ],
+      },
+      {
+        h: "The Apple account: set it up early",
+        list: [
+          "Enrol in the Apple Developer Program as an organisation, in your company's name, so the app is published under your brand.",
+          "Organisations need a D-U-N-S number, a free business identifier that Apple uses to verify the company. Getting one can take time, so start early.",
+          "Add your developer as a team member rather than publishing under their personal account.",
+          "Plan for the annual USD 99 membership in your running costs.",
+        ],
+      },
+      {
+        h: "What Apple checks before approving",
+        list: [
+          "The app must work reliably, with no placeholder content or broken links.",
+          "Privacy details: you declare what data the app collects in its App Store privacy section, and the app needs a privacy policy.",
+          "If users can create an account in the app, they must also be able to delete it from inside the app.",
+          "Login, payments and permissions (camera, location, notifications) must follow Apple's guidelines.",
+        ],
+      },
+      {
+        ps: [
+          "We test with real users through TestFlight, Apple's beta testing service, before submitting, which catches most problems before Apple's reviewers see them.",
+        ],
+      },
+      {
+        h: "Arabic and English from day one",
+        ps: [
+          "iOS supports right-to-left layouts well when the app is designed for them from the start: mirrored navigation, Arabic typography, and numbers and English names that stay left to right inside Arabic text. Prepare your App Store listing in both languages too, with screenshots for each.",
+        ],
+      },
+      {
+        h: "Costs beyond the build",
+        list: [
+          "The Apple Developer Program membership.",
+          "Hosting and the backend: the servers, database and admin panel the app talks to.",
+          "Updates for each new iOS version and for new devices.",
+          "Support and small improvements after launch.",
+          "An Android version, if your customers use both; building on a shared backend keeps the second app cheaper.",
+        ],
+      },
+      {
+        h: "A launch that gets downloads",
+        ps: [
+          "Publishing the app is the start, not the finish. Tell existing customers in store, on WhatsApp and on social media, put a QR code to the App Store where people already meet your brand, and ask early users for ratings. A short, clear App Store description and good screenshots matter as much as the app itself for first impressions.",
+        ],
+      },
+      {
+        h: "Build your iPhone app with us",
+        ps: [
+          "Odysense builds iOS and Android apps for businesses in Qatar and the GCC. QSeat, a restaurant booking platform we built with its iOS app, venue portal and admin, is live on the App Store. Book a free consultation and we'll plan your first version with a fixed quote.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "payment-gateway-approval-qatar",
+    metaTitle: "Payment Gateway Approval in Qatar: Checklist",
+    title: "Getting a payment gateway approved in Qatar: documents, website checks and timing",
+    description:
+      "What payment gateways in Qatar typically ask for before they approve an online store: trade licence and documents, website pages and policies, and the steps from application to live payments.",
+    date: "2026-12-15",
+    category: "E-commerce",
+    minutes: 7,
+    relatedService: { label: "E-commerce development in Qatar", href: "/ecommerce-development-company-qatar" },
+    image: { src: "/images/card-branding.webp", alt: "Stacked documents and a pen on a beige desk", w: 675, h: 900 },
+    relatedPosts: ["payment-gateways-qatar-ksa-compared", "qatar-ecommerce-licence-qar-500-194-activities", "cash-on-delivery-online-store-qatar"],
+    sections: [
+      {
+        ps: [
+          "The short answer: before a payment gateway in Qatar switches on live card payments, it typically reviews your business documents (commercial registration or trade licence, owners' IDs and a business bank account) and your website, which needs clear prices, contact details and terms, privacy, refund and delivery policies. Start the application while the store is being built, because approval paperwork is the most common launch delay we see.",
+          "Each gateway sets its own requirements and they change, so treat this as a checklist to prepare, and confirm the exact list with the gateway you choose. Odysense builds and integrates the store; we're not a bank or a law firm.",
+        ],
+      },
+      {
+        h: "Documents gateways usually ask for",
+        list: [
+          "A valid commercial registration (CR) or trade licence covering the activity you'll sell online. If you sell under Qatar's e-commerce licence, have it ready.",
+          "IDs of the owners and authorised signatories (QID or passport).",
+          "A business bank account in the company's name, often with a bank letter or IBAN certificate, for settlements.",
+          "A description of what you sell, expected monthly volume and average order value.",
+          "For some business types, extra licences or approvals related to the products.",
+        ],
+      },
+      {
+        h: "What they check on your website",
+        list: [
+          "The website is live on your own domain, with SSL (https).",
+          "Products or services are clearly described, with prices in QAR.",
+          "Contact details: business name, address, phone and email.",
+          "Terms and conditions, a privacy policy, and refund, return and cancellation policies.",
+          "Delivery or fulfilment information: areas, timing and costs.",
+          "The business name on the website matches the name on your documents.",
+        ],
+      },
+      {
+        h: "From application to live payments",
+        list: [
+          "Choose the gateway based on the payment methods your customers use, settlement timing, fees and how well it integrates with your platform.",
+          "Apply and submit the documents; the gateway reviews the business and the website.",
+          "Integrate in test mode while the review runs, and test successful, failed and refunded payments.",
+          "Receive live credentials once approved, switch the store to live mode, and place a real low-value order.",
+          "Check that the order, the payment status and the settlement all match.",
+        ],
+      },
+      {
+        h: "Avoiding delays",
+        list: [
+          "Start the application as soon as the business documents and the bank account are ready.",
+          "Publish the policy pages early, even while the shop is still being built.",
+          "Make sure the business name, activity and website domain are consistent everywhere.",
+          "Answer the gateway's follow-up questions quickly; most delays are waiting for a reply.",
+        ],
+      },
+      {
+        h: "Gateways we've integrated in Qatar",
+        ps: [
+          "On live stores in Qatar we've integrated MyFatoorah, Tap Payments, PayTabs, Amazon Payment Services, SADAD and QNB, and we can integrate others on request. Many stores also offer cash on delivery alongside online payment; our guide to cash on delivery covers how to do that without losing money.",
+        ],
+      },
+      {
+        h: "Launch with payments ready",
+        ps: [
+          "Odysense builds online stores in Qatar with the policy pages, payment integration and testing that gateway approval needs, and we help you through the onboarding questions. Online stores start at QAR 8,000–10,000, including a year of domain and hosting. Book a free consultation to plan yours.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "magento-migration-qatar",
+    metaTitle: "Moving Off Magento: Store Migration in Qatar",
+    title: "Moving your Qatar store off Magento: migrating to WooCommerce or Shopify without losing sales",
+    description:
+      "When it makes sense for a Qatar or GCC store to leave Magento, how to choose between WooCommerce and Shopify, and how to migrate products, customers, orders and SEO safely.",
+    date: "2026-12-15",
+    category: "E-commerce",
+    minutes: 8,
+    relatedService: { label: "E-commerce development in Qatar", href: "/ecommerce-development-company-qatar" },
+    image: { src: "/images/svc-webdesign.webp", alt: "Two colleagues standing in a bright design studio", w: 904, h: 508 },
+    relatedPosts: ["shopify-vs-woocommerce-vs-custom-gcc", "website-redesign-without-losing-seo", "store-portal-woocommerce-management"],
+    sections: [
+      {
+        ps: [
+          "The short answer: if your Magento store is costly to host and maintain, still runs on Magento 1 (which reached end of life in June 2020), or needs a developer for every change, moving to WooCommerce or Shopify usually lowers running costs and gives your team control. A safe migration moves products, customers and order history, redirects every old URL to its new equivalent, and reconnects payments and shipping before the switch. Odysense migrates stores from any platform to any platform, either by extracting data from the storefront or with our own backend migration scripts.",
+          "Magento is powerful, but many small and mid-sized Gulf stores use a fraction of what it can do and pay for all of it in hosting, updates and developer time. Here's how to decide and how to move.",
+        ],
+      },
+      {
+        h: "Signs it's time to move",
+        list: [
+          "The store still runs on Magento 1, which no longer receives official security updates.",
+          "Hosting and maintenance cost more each year, and small changes need a specialist developer.",
+          "Updates and extensions are delayed because they might break something.",
+          "Pages are slow on mobile and the checkout feels dated.",
+          "Your team can't add products, offers or pages without help.",
+        ],
+      },
+      {
+        h: "WooCommerce or Shopify?",
+        list: [
+          "WooCommerce: you own the platform and the data, there's no platform subscription, and it can be customised deeply; it needs good hosting and maintenance. Store Portal, our WooCommerce operations portal, comes free for the first year with our builds.",
+          "Shopify: a hosted platform with predictable monthly fees, little technical upkeep and a large app store; plan, app and transaction fees add up, and checkout customisation is more limited.",
+          "Either way, check that your payment gateway, couriers and Arabic requirements are supported before you choose.",
+        ],
+      },
+      {
+        h: "What gets migrated",
+        list: [
+          "Products: names, descriptions, prices, variants, stock, images and categories.",
+          "Customers: names, emails, phone numbers and addresses. Passwords usually can't be carried across between platforms, so customers set a new one with a reset email.",
+          "Orders: order history, so customers and your team can still see past purchases.",
+          "Content: pages, blog posts and policies.",
+          "SEO: page titles, descriptions and URLs, with redirects for any that change.",
+        ],
+      },
+      {
+        h: "Protect your search rankings",
+        ps: [
+          "List every URL on the old store, especially products and categories that bring traffic, and map each one to its new address. Set up one-to-one permanent 301 redirects, keep titles and descriptions for pages that rank, submit the new sitemap in Google Search Console, and watch for 404 errors in the weeks after launch. Our guide to redesigning a website without losing SEO covers this in detail.",
+        ],
+      },
+      {
+        h: "A migration plan that avoids lost sales",
+        list: [
+          "Build and test the new store alongside the old one, with a copy of the real data.",
+          "Reconnect the payment gateway and couriers, and test full orders, refunds and delivery updates.",
+          "Freeze changes on the old store briefly, run a final data sync, then switch the domain.",
+          "Keep the old store's data accessible for a while in case anything needs checking.",
+          "Tell customers about the new store and the password reset in advance.",
+        ],
+      },
+      {
+        h: "Plan your migration with us",
+        ps: [
+          "Odysense builds and migrates WooCommerce, Shopify and custom stores for businesses in Qatar and the GCC. A launch-ready store starts at QAR 8,000–10,000; migrations are quoted after we review your catalogue, data and integrations. Book a free consultation and we'll map out the move.",
+        ],
+      },
+    ],
+  },
 ];
 
 /** Newest first; among posts with the same date, the one added later comes first. */
