@@ -506,7 +506,7 @@ export const arGccPages: Record<string, GccText> = {
     parentLabel: "التجارة الإلكترونية",
     title: "تطوير متاجر Shopify",
     titleAccent: "في الخليج.",
-    metaTitle: "تطوير متاجر Shopify في الخليج",
+    metaTitle: "تطوير متاجر Shopify في قطر والخليج",
     metaDescription:
       "متاجر Shopify للعلامات في قطر والسعودية والخليج: قوالب مخصصة وبوابات محلية وعربية ونقل المتاجر، مع رأي صادق في متى يناسبك Shopify.",
     lede:
