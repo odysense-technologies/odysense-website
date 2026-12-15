@@ -56,9 +56,9 @@ records belong to this site.
 |---|---|---|
 | `RESEND_API_KEY` | Sends lead emails (server-side only) | Set. **Rotate it**: it was once pasted into a chat |
 | `CONTACT_TO` | Lead recipient (defaults to `contact@odysense.com`) | Optional |
-| `CONTACT_FROM` | Sender, e.g. `Odysense Website <leads@odysense.com>` | **Pending**: needs `odysense.com` verified in Resend |
+| `CONTACT_FROM` | Sender, e.g. `Odysense Website <leads@odysense.com>` | Set (seen 2026-12-15 via `/api/contact/?status=1`: `testSender: false`). Delivery still depends on `odysense.com` being verified in Resend |
 | `NEXT_PUBLIC_GA_ID` | GA4 Measurement ID (code falls back to `G-XXE190R73Z`) | Optional |
-| `POSTGRES_URL` (+ related) | Lead storage via Vercel Postgres / Neon | **Pending**: not connected yet |
+| `DATABASE_URL` / `POSTGRES_URL` | Neon Postgres: live-game rooms and, since 2026-12-15, every lead (`leads` table) | Connected |
 
 | `GSC_SERVICE_ACCOUNT_B64` | Claude Code **cloud environment** variable (not Vercel): base64 of the Search Console service-account key | Set 2026-10-09 |
 | `GSC_SITE_URL` | Claude Code cloud environment variable; should be `https://odysense.com/` (the script hardcodes this) | Set |
@@ -446,7 +446,8 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 - **Exit-intent popup** (site-wide): offers a free technical consultation and asks for name and GCC
   mobile for a callback. It arms after 6 seconds and shows once per session.
 - **Lead delivery:** both forms POST to `/api/contact`, which emails the lead through Resend and
-  stores it in Postgres if `POSTGRES_URL` exists (the `leads` table auto-creates).
+  stores it in Neon (`DATABASE_URL` or `POSTGRES_URL`; the `leads` table auto-creates), even if the email fails.
+  `GET /api/contact/?status=1` (printed by Live check) reports emailKey, testSender, toDomain and storage: booleans only.
 - **CTAs:** CTA boxes link to `/contact`. Every page should end with a form or WhatsApp route.
 - **GA4** (`G-XXE190R73Z`) events:
   - `generate_lead` (contact form)
@@ -556,7 +557,7 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 **Infrastructure**
 - [ ] Verify `odysense.com` in Resend. The DNS records go in cPanel Zone Editor and are additive only.
       Then set `CONTACT_FROM`.
-- [ ] Connect Vercel Postgres (Neon) for lead storage **and the MoPH live multiplayer rooms** (`DATABASE_URL`/`POSTGRES_URL`).
+- [x] Neon connected: MoPH live rooms (2026-11) and lead storage (2026-12-15). A leads admin view is still to build.
 - [x] Self-host fonts (done 2026-12-15 with `@font-face` + preload; FCP 2.5–2.9 s → 1.5–1.8 s in lab tests).
 - [ ] Rotate the Resend API key.
 
