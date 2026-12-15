@@ -734,6 +734,32 @@ a:active { transform: scale(0.995); }
   padding: 13px 16px; font-size: 15px; font-family: var(--font-sans); color: var(--ink); font-weight: 400;
 }
 .review-form small { font-weight: 400; color: var(--slate); font-size: 12px; }
+/* ---------- Private leads inbox (/tools/leads/) ---------- */
+.leads-login { max-width: 460px; }
+.leads { display: flex; flex-direction: column; gap: 22px; }
+.leads-sources { padding: 24px 28px; }
+.leads-sources:hover { transform: none; box-shadow: none; }
+.leads-sources h3 { font-size: 17px; margin: 0 0 12px; }
+.leads-sources ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.leads-sources li { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 400; color: var(--slate); background: none; border-radius: 0; padding: 0 0 6px; border-bottom: 1px solid var(--border); }
+.leads-sources li b { color: var(--ink); }
+.leads-bar { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+.leads-bar input[type="search"] { flex: 1 1 260px; }
+.leads-empty { padding: 30px; text-align: center; color: var(--slate); background: var(--surface); border-radius: 18px; }
+.leads-table { min-width: 980px; font-size: 14px; }
+.leads-table th small, .leads-table td small { display: block; margin-top: 4px; font-size: 12px; font-weight: 400; color: var(--slate); }
+.leads-table tr.is-new th { box-shadow: inset 3px 0 0 var(--purple); }
+.leads-link { display: block; margin-top: 4px; font-weight: 400; color: var(--purple); word-break: break-all; }
+.leads-phone { display: flex; gap: 12px; flex-wrap: wrap; }
+.leads-when { white-space: nowrap; }
+.leads-msg { max-width: 360px; }
+.leads-msg b { display: block; color: var(--ink); font-weight: 600; }
+.leads-msg p { margin-top: 4px; white-space: pre-wrap; }
+.leads-src { word-break: break-all; max-width: 200px; }
+.leads-status { min-width: 170px; }
+.leads-status select, .leads-status textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font: 400 13.5px var(--font-sans); color: var(--ink); background: var(--card); }
+.leads-status textarea { margin-top: 6px; resize: vertical; }
+.leads-del { margin-top: 6px; background: none; border: 0; padding: 0; color: #C0392B; font-size: 12.5px; cursor: pointer; }
 .review-preview { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
 .review-preview .mono { color: var(--slate); }
 .review-preview pre {

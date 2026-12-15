@@ -114,8 +114,10 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
           <Nav locale={locale} data={nav} />
         </SiteChrome>
         {children}
-        <SiteChrome>
+        <SiteChrome hideOn={["/tools/"]}>
           <ConsultPopup locale={locale} />
+        </SiteChrome>
+        <SiteChrome>
           <Footer locale={locale} data={nav} />
         </SiteChrome>
       </body>

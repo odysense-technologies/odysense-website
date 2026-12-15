@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { LEADS_DB_URL, leadsStore } from "@/lib/leads";
 
 /**
  * Lead capture endpoint. Receives contact-form and callback-popup submissions.
@@ -40,23 +41,20 @@ function esc(s: string) {
   return s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c] as string));
 }
 
-const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || "";
-
 async function storeLead(lead: Lead) {
-  if (!DB_URL) return; // storage not configured — the email still goes out
+  if (!LEADS_DB_URL) return; // storage not configured — the email still goes out
   try {
-    const { neon } = await import("@neondatabase/serverless");
-    const sql = neon(DB_URL);
-    await sql`CREATE TABLE IF NOT EXISTS leads (
-      id SERIAL PRIMARY KEY,
-      created_at TIMESTAMPTZ DEFAULT NOW(),
-      type TEXT, name TEXT, email TEXT, phone TEXT,
-      company TEXT, service TEXT, message TEXT, page TEXT
-    )`;
-    await sql`INSERT INTO leads (type, name, email, phone, company, service, message, page)
-      VALUES (${lead.type ?? "contact"}, ${lead.name ?? ""}, ${lead.email ?? ""},
-              ${`${lead.countryCode ?? ""} ${lead.phone ?? ""}`.trim()},
-              ${lead.company ?? ""}, ${lead.service ?? ""}, ${lead.message ?? ""}, ${lead.page ?? ""})`;
+    await leadsStore.add({
+      type: lead.type === "callback" ? "callback" : "contact",
+      name: lead.name ?? "",
+      email: lead.email ?? "",
+      phone: `${lead.countryCode ?? ""} ${lead.phone ?? ""}`.trim(),
+      company: lead.company ?? "",
+      service: lead.service ?? "",
+      message: lead.message ?? "",
+      page: lead.page ?? "",
+      lang: lead.lang === "ar" ? "ar" : "en",
+    });
   } catch (e) {
     console.error("Lead storage failed (email still sent):", e);
   }
@@ -72,7 +70,7 @@ export async function GET(req: Request) {
       // Resend's test sender (onboarding@resend.dev) only delivers to the Resend account's own address
       testSender: FROM.includes("resend.dev"),
       toDomain: TO.split("@")[1] ?? "",
-      storage: Boolean(DB_URL),
+      storage: Boolean(LEADS_DB_URL),
     },
     { headers: { "Cache-Control": "no-store" } },
   );
