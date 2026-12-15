@@ -188,6 +188,8 @@ docs/indexing.md  crawler policy, llms.txt, IndexNow, and the owner's search-eng
 docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / Built by Odysense" page for WASL,
                   QFlow, ProSeek and Rehabitt), client-site-credit.md + odysense-credit.php (footer credit for
                   client sites: HTML, WordPress mu-plugin, Shopify, React)
+docs/outreach/sellbird/  research-only Sellbird setup (2026-12-15): sellbird.local.yaml (Odysense offer, Doha ICP,
+                  do-not-contact list, email and LinkedIn OFF), email_rules.md (opener rules), README.md (Windows guide)
 ```
 
 ---
@@ -629,6 +631,12 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
       Owner to run the prompts on each product site and add the credit to client sites (with their consent).
       Credit rules: only "Odysense" is linked, one visible footer link, matching service page, no UTM.
 - [ ] Phase 8: measurement (`docs/ai-visibility.md`, GA4 "AI Search" channel group).
+
+**Outbound prospecting** (2026-12-15)
+- Sellbird (open source, AGPL) runs on the owner's PC in research-only mode: it finds Doha businesses with buying
+  signals and drafts openers; it never sends. Qatar's PDPPL (Law 13/2016, Art. 22) requires prior consent for electronic
+  direct marketing to individuals, so contact is by phone, visit, introduction or events. Never send cold email from
+  odysense.com, and never copy Sellbird's AGPL code into this repo. Setup and routine in `docs/outreach/sellbird/`.
 
 **Off-site** (owner tasks; Claude can help draft)
 - [ ] Complete the Google Business Profile and ask for reviews with `/tools/review-request`.

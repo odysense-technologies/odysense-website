@@ -1,0 +1,141 @@
+# Sellbird configuration for Odysense: RESEARCH-ONLY MODE (prepared 2026-12-15).
+#
+# Copy this file into your sellbird folder as `sellbird.local.yaml` (that file wins over sellbird.yaml).
+# What it does: finds businesses in Doha, reads their websites for buying signals, finds who decides,
+# and drafts a short personal opener for each. What it does NOT do: send anything. Email is switched off
+# (channels.email.enabled: false), no mailbox is connected, and LinkedIn is off.
+#
+# Why: Qatar's data protection law (Law No. 13 of 2016, Article 22) requires prior consent before
+# electronic direct marketing to individuals. Use the research and drafts to call, visit, meet or ask for
+# an introduction. Not legal advice: check with a Qatari lawyer before any electronic outreach at scale.
+#
+# Fill in the three YOUR_... placeholders and the client domains under compliance.do_not_contact.
+
+persona:
+  name: "YOUR_NAME"                       # the person who calls or meets the prospect
+  company: "Odysense"
+  role: "Business Development"
+  email: "YOUR_OUTREACH_EMAIL"            # never used to send while email is off; never use contact@odysense.com for cold email
+  linkedin: "YOUR_LINKEDIN_URL"
+  tone: "warm, direct, specific and honest; a local Doha team, never salesy or pushy"
+
+product:
+  name: "Odysense"
+  description: >-
+    Odysense is a digital agency and software company at the Innovation Centre, Qatar Science & Technology
+    Park (QSTP), Doha. We design and build websites, online stores (WooCommerce, Shopify and custom) and
+    mobile apps for businesses in Qatar and the GCC, in Arabic and English, with local payment gateways
+    and cash on delivery. We also build interactive games and live audience engagement for events and
+    brand activations, and run our own products: QFlow (restaurant QR ordering, POS, kitchen display and
+    delivery-app orders in one screen) and WASL (the official WhatsApp Business API platform).
+  pricing: >-
+    Websites from QAR 2,000-10,000. Online stores QAR 8,000-10,000 including one year of domain and
+    hosting (advanced stores cost more). Mobile apps QAR 15,000-20,000. Custom software MVPs from
+    QAR 10,000. Event games and activations: fixed quote after a free consultation.
+  key_benefits:
+    - "Online stores built for Qatar: MyFatoorah, Tap Payments, PayTabs, Amazon Payment Services, SADAD and QNB integrated on live stores, plus cash on delivery and any courier with an API"
+    - "Proof: Eleganza's store converted 60% better after launch and loads in 2.1 seconds on mobile; Rafea Line went from kickoff to launch in 10 days"
+    - "Proper Arabic and English: right-to-left layouts and Arabic pages that rank, not a translation plugin"
+    - "Restaurants and cafes: QFlow adds QR ordering and bill splitting, and brings Talabat, Snoonu, Rafeeq and Keeta orders into one screen"
+    - "Events: we built and ran the Ministry of Public Health's Medical Waste Segregation Challenge, with live games played on attendees' phones"
+    - "A local in-house team at QSTP that builds and runs its own products, with a free 15-minute technical consultation"
+  objection_responses:
+    "too expensive": "Fair. Websites start at QAR 2,000 and online stores at QAR 8,000 including a year of domain and hosting, so we can usually start small and grow it. Happy to tell you what the smallest useful version would be."
+    "we already have a website": "Makes sense. I only got in touch because of one specific thing I noticed on it; happy to show you in five minutes and you can decide if it's worth fixing."
+    "we sell on Instagram already": "Instagram is a great shop window. A store adds card payments, stock and orders in one place, and customers who find you on Google; we can link the two."
+    "we use the delivery apps": "Keep them for new customers. QFlow brings Talabat, Snoonu, Rafeeq and Keeta orders into one screen and lets regulars order direct, without the commission."
+    "not now": "No problem at all. Would it help if I checked back after the season, or sent a short note you can keep for later?"
+    "not interested": "Understood, thank you for telling me. I won't follow up."
+  offer:
+    primary: "A website, online store or app built and launched by a local team, at a fixed price"
+    entry: "A free 15-minute review of your website or online sales, with two or three concrete fixes"
+    goal: "book_call"
+    booking_method: "ask_preference"      # set "calendar_link" and booking_url if you use a booking page
+    booking_url: ""
+    meeting_duration: "15 minutes"
+    meeting_owner: "YOUR_NAME"
+
+icp:
+  # STEP 1 (free, no account): OpenStreetMap only knows some business types. These five work in Doha.
+  industries:
+    - "restaurant"
+    - "cafe"
+    - "dentist"
+    - "lawyer"
+    - "contractor"
+  # STEP 2 (after adding SERPER_API_KEY or DataForSEO to .env, see README.md): add these lines under
+  # industries above and run `sellbird discover --provider serper`. OpenStreetMap rejects them.
+  #   - "clothing store"
+  #   - "abaya shop"
+  #   - "perfume shop"
+  #   - "jewelry store"
+  #   - "furniture store"
+  #   - "beauty salon"
+  #   - "medical clinic"
+  #   - "real estate agency"
+  #   - "event management company"
+  company_size: "1-200 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "General Manager"
+    - "Managing Director"
+    - "Marketing Manager"
+    - "Operations Manager"
+    - "E-commerce Manager"
+  geography:
+    - "Doha, Qatar"
+  geo_coordinates:
+    "Doha, Qatar": "25.2854,51.5310,25"   # 25 km around central Doha: also covers Lusail, Al Rayyan and Al Wakrah
+  hiring_signals:
+    - "E-commerce"
+    - "Digital Marketing"
+    - "Social Media"
+    - "Web Developer"
+
+channels:
+  email:
+    enabled: false              # RESEARCH-ONLY: nothing is ever sent. Don't switch on without legal advice.
+    provider: "gmail"
+    max_daily_sends: 20
+    require_approval: true
+    follow_ups: false
+    send_to_risky: false
+    max_bounce_rate: 0.05
+    min_write_score: 60         # only draft openers for good matches
+  linkedin:
+    enabled: false
+
+usage:
+  max_daily_claude_percent: 50  # leave half your Claude plan for your own work
+  heartbeat_interval_minutes: 30
+  quiet_hours:
+    start: "22:00"
+    end: "07:00"
+    timezone: "Asia/Qatar"
+
+compliance:
+  postal_address: "Innovation Centre, Qatar Science & Technology Park, Doha, Qatar"
+  opt_out_line: "Not interested? Just let me know and I won't contact you again."
+  # Never contact existing clients, your own companies, or anyone who asked you not to.
+  # Add each client's website domain here (one per line). Domains cover their subdomains.
+  do_not_contact:
+    - "odysense.com"
+    - "officialeleganza.com"
+    - "rafealine.com"
+    - "moph.gov.qa"
+    - "pro-seek.com"
+    - "rehabitt.com"
+    - "social-bakery.com"
+    # - "add-each-client-domain.com"
+  precleared:
+    enabled: false              # only matters if email sending is ever switched on (then: sender_country "QA")
+    sender_country: "QA"
+    address_source: "published"
+    prospect_country: "QA"
+
+writer:
+  require_tip: true             # only draft when there's something concrete to say about their business
+  site_facts: true              # use what the free website check found (check every claim before using it)
+  email_rules: "skills/email_rules.md"   # copy email_rules.md from this folder into sellbird/skills/
+  sequence_length: 1            # one opener per person; no follow-up sequence
