@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   // English and Arabic have separate root layouts (app/(en), app/(ar)), so unmatched URLs use
   // app/global-not-found.tsx instead of a root not-found page.
   experimental: { globalNotFound: true },
+  // Self-hosted fonts never change in place (a new version gets a new file name), so cache them for a year.
+  async headers() {
+    return [{ source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] }];
+  },
   // 301 redirects from legacy WordPress URLs
   // (extend from the full old-sitemap crawl before launch)
   async redirects() {

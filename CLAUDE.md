@@ -28,7 +28,7 @@ WordPress/WPBakery site on cPanel has been replaced.
 
 | Area | Detail |
 |---|---|
-| Framework | Next.js 16 (App Router; 16.4.3 since 2026-10-28), React 19, TypeScript |
+| Framework | Next.js 16 (App Router; 16.5.2 since 2026-12-15, security patch), React 19, TypeScript |
 | Styling | Plain CSS design system in `app/globals.css` (no Tailwind) |
 | Content | TypeScript data files in `lib/` (no CMS yet; see backlog); Arabic text in `lib/ar/` |
 | Languages | English at the root, Arabic under `/ar/` with the same slugs (RTL, hreflang); see section 5 "Arabic site" |
@@ -194,8 +194,11 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
   `--slate #5C5A63`, `--border #E6E3DB`. Aurora gradient: `--purple #6C4DF6`, `--pink #F55FA0`,
   `--orange #FF7A45`, `--sky #7CCBF6`.
 - **Type:** Instrument Sans for UI and body, Instrument Serif *italic* for accent words in headlines
-  (`<span className="serif">`), Geist Mono for small labels. Currently loaded through a Google Fonts
-  `<link>`; switching to `next/font` is in the backlog.
+  (`<span className="serif">`), Geist Mono for small labels. **Self-hosted since 2026-12-15:** woff2 files in
+  `public/fonts/` (from @fontsource, SIL OFL), `@font-face` rules at the top of `globals.css` (unicode-range subsets,
+  `font-display: swap`), the first-screen files preloaded in `root-shell.tsx`, and `/fonts/*` cached for a year
+  (`headers()` in `next.config.ts`). Never go back to a Google Fonts `<link>`: it was render-blocking. A changed
+  font file needs a new file name.
 - **Signatures:**
   - the blurred aurora orb (hero and CTA box)
   - the floating pill nav
@@ -547,7 +550,7 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 - [ ] Verify `odysense.com` in Resend. The DNS records go in cPanel Zone Editor and are additive only.
       Then set `CONTACT_FROM`.
 - [ ] Connect Vercel Postgres (Neon) for lead storage **and the MoPH live multiplayer rooms** (`DATABASE_URL`/`POSTGRES_URL`).
-- [ ] Self-host fonts with `next/font/local` for better LCP.
+- [x] Self-host fonts (done 2026-12-15 with `@font-face` + preload; FCP 2.5–2.9 s → 1.5–1.8 s in lab tests).
 - [ ] Rotate the Resend API key.
 
 **Content and SEO**
