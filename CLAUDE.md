@@ -59,7 +59,7 @@ records belong to this site.
 | `CONTACT_FROM` | Sender, e.g. `Odysense Website <leads@odysense.com>` | Set (seen 2026-12-15 via `/api/contact/?status=1`: `testSender: false`). Delivery still depends on `odysense.com` being verified in Resend |
 | `NEXT_PUBLIC_GA_ID` | GA4 Measurement ID (code falls back to `G-XXE190R73Z`) | Optional |
 | `DATABASE_URL` / `POSTGRES_URL` | Neon Postgres: live-game rooms and, since 2026-12-15, every lead (`leads` table) | Connected |
-| `LEADS_PASSWORD` | Password for the private leads page `/tools/leads/` (12+ characters; the page stays off until set) | **Owner to set** (added 2026-12-15) |
+| `LEADS_PASSWORD` | Password for the private leads page `/tools/leads/` (12+ characters; the page stays off until set) | Set by the owner 2026-12-15. Live check's leads step confirms it (`wrong-password` = active) |
 
 | `GSC_SERVICE_ACCOUNT_B64` | Claude Code **cloud environment** variable (not Vercel): base64 of the Search Console service-account key | Set 2026-10-09 |
 | `GSC_SITE_URL` | Claude Code cloud environment variable; should be `https://odysense.com/` (the script hardcodes this) | Set |

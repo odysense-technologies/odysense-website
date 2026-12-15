@@ -28,6 +28,10 @@ jobs:
         run: |
           echo "GET /api/contact/?status=1"
           curl -sS --max-time 30 "https://odysense.com/api/contact/?status=1"; echo
+      - name: Leads page (expects "wrong-password" once LEADS_PASSWORD is set; "not-configured" means it isn't)
+        run: |
+          echo "POST /api/leads/ with a deliberately wrong password"
+          curl -sS --max-time 30 -X POST -H "Content-Type: application/json" -d '{"password":"live-check-probe"}' "https://odysense.com/api/leads/"; echo
       - name: Live-game participation (counts only)
         run: |
           echo "GET /api/mw-live/?stats=1"
