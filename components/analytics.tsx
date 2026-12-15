@@ -38,7 +38,7 @@ export function WhatsAppTracker() {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement).closest?.("a");
-      if (!a) return;
+      if (!a || window.location.pathname.startsWith("/tools/")) return; // internal tools: replying to a lead isn't a lead
       const href = a.getAttribute("href") ?? "";
       if (/wa\.link|wa\.me|api\.whatsapp\.com/.test(href)) {
         track("whatsapp_click", { link_url: href, page_path: window.location.pathname });

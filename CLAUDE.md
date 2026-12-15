@@ -59,6 +59,7 @@ records belong to this site.
 | `CONTACT_FROM` | Sender, e.g. `Odysense Website <leads@odysense.com>` | Set (seen 2026-12-15 via `/api/contact/?status=1`: `testSender: false`). Delivery still depends on `odysense.com` being verified in Resend |
 | `NEXT_PUBLIC_GA_ID` | GA4 Measurement ID (code falls back to `G-XXE190R73Z`) | Optional |
 | `DATABASE_URL` / `POSTGRES_URL` | Neon Postgres: live-game rooms and, since 2026-12-15, every lead (`leads` table) | Connected |
+| `LEADS_PASSWORD` | Password for the private leads page `/tools/leads/` (12+ characters; the page stays off until set) | **Owner to set** (added 2026-12-15) |
 
 | `GSC_SERVICE_ACCOUNT_B64` | Claude Code **cloud environment** variable (not Vercel): base64 of the Search Console service-account key | Set 2026-10-09 |
 | `GSC_SITE_URL` | Claude Code cloud environment variable; should be `https://odysense.com/` (the script hardcodes this) | Set |
@@ -119,6 +120,8 @@ app/
   blog/page.tsx + blog/[slug]/page.tsx           blog hub + article template (Article/Breadcrumb schema)
   about/  contact/
   tools/review-request/page.tsx                  internal Google-review message generator (noindex)
+  tools/leads/page.tsx                           private leads inbox (noindex, unlinked): status, notes, sources, CSV
+  api/leads/route.ts                             leads API for that page; password checked against LEADS_PASSWORD
   events/moph-medical-waste-challenge/page.tsx   client event kiosk (noindex, not in sitemap): see section 5
     live/ join/ screen/                          live multiplayer: host console, phone player (?room=), big screen
   api/mw-live/route.ts                           live rooms API (create/join/score/start/end/next/kick);
@@ -139,6 +142,7 @@ components/
   guide-page.tsx    GuidePageView for the GCC pages: short answer, question H2s, tables, gateway grid,
                     proof, FAQ, sources, CTA; Service + WebPage + FAQPage schema
   review-tool.tsx   review request tool UI
+  leads-tool.tsx    leads inbox UI (password kept in memory only; nothing stored in the browser)
   site-chrome.tsx   hides the nav, footer and consultation popup on /events/ (kiosk pages)
   events/medical-waste/  MoPH Medical Waste Segregation Challenge: challenge.tsx (page, stage, leaderboard,
                     admin), bin-rush.tsx, code-breaker.tsx, symbol-match.tsx, data.ts (poster content),
@@ -166,6 +170,7 @@ lib/
   gcc-pages.ts      the 9 GCC hub pages (Phase 3); gccLinks in site.ts feeds the mega menu, mobile menu, footer
   case-studies.ts   Eleganza, Rafea Line, QSeat, MoPH Medical Waste Challenge
   mw-live.ts        live-room store: Neon Postgres (DATABASE_URL or POSTGRES_URL), in-memory fallback locally
+  leads.ts          lead store (add, list, update status/note, delete); used by api/contact and api/leads
   blog.ts           all blog articles (optional per post: metaTitle, updated, image (hero + OG),
                     sources, relatedPosts); postsNewestFirst() for listings
 public/
@@ -448,6 +453,9 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 - **Lead delivery:** both forms POST to `/api/contact`, which emails the lead through Resend and
   stores it in Neon (`DATABASE_URL` or `POSTGRES_URL`; the `leads` table auto-creates), even if the email fails.
   `GET /api/contact/?status=1` (printed by Live check) reports emailKey, testSender, toDomain and storage: booleans only.
+- **Leads inbox** (`/tools/leads/`, 2026-12-15): every stored lead with status (new, contacted, won, closed), a note,
+  the page it came from and CSV export. Password = `LEADS_PASSWORD` in Vercel, checked server-side on every request.
+  The consultation popup and WhatsApp click tracking are off on `/tools/` so working leads doesn't create fake ones.
 - **CTAs:** CTA boxes link to `/contact`. Every page should end with a form or WhatsApp route.
 - **GA4** (`G-XXE190R73Z`) events:
   - `generate_lead` (contact form)
@@ -557,7 +565,7 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
 **Infrastructure**
 - [ ] Verify `odysense.com` in Resend. The DNS records go in cPanel Zone Editor and are additive only.
       Then set `CONTACT_FROM`.
-- [x] Neon connected: MoPH live rooms (2026-11) and lead storage (2026-12-15). A leads admin view is still to build.
+- [x] Neon connected: MoPH live rooms (2026-11) and lead storage (2026-12-15), viewed at `/tools/leads/`.
 - [x] Self-host fonts (done 2026-12-15 with `@font-face` + preload; FCP 2.5–2.9 s → 1.5–1.8 s in lab tests).
 - [ ] Rotate the Resend API key.
 
@@ -574,7 +582,7 @@ docs/offsite/     off-site kit (Phase 7): product-site-prompts.md (an "About / B
       hasn't decided.
 
 **Product decisions**
-- [ ] Leads admin UI. A headless CMS (Payload, or another option) was planned but not built.
+- [x] Leads admin UI: `/tools/leads/` (2026-12-15). A headless CMS for content is still not built.
 - [ ] Check that each Lottie animation sits beside the right step on the WASL and QFlow pages.
 - [ ] Confirm whether "Live POS for Storefront" is an add-on or a core Store Portal feature. The
       materials list it as both.
