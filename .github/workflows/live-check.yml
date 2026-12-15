@@ -24,6 +24,10 @@ jobs:
         run: |
           echo "GET /api/mw-live/?status=1"
           curl -sS --max-time 30 "https://odysense.com/api/mw-live/?status=1"; echo
+      - name: Lead pipeline (configuration only)
+        run: |
+          echo "GET /api/contact/?status=1"
+          curl -sS --max-time 30 "https://odysense.com/api/contact/?status=1"; echo
       - name: Live-game participation (counts only)
         run: |
           echo "GET /api/mw-live/?stats=1"
