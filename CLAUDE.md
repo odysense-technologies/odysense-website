@@ -591,8 +591,7 @@ docs/outreach/sellbird/  research-only Sellbird setup (2026-12-15): sellbird.loc
 
 **SEO plan (from the 2026-10-09 audit; technical fixes shipped in PRs #8 and #9)**
 - [x] Owner: fix `www` → apex in Vercel → Domains. Done on 2026-10-09 (308).
-- [ ] Optional: in Vercel → Domains, set `odysense.vercel.app` to redirect (308) to `odysense.com` so the
-      preview host doesn't serve a second copy of production (canonicals already point to the apex).
+- [x] `odysense.vercel.app` redirects (308) to the same path on `odysense.com` (verified 2026-12-15).
 - Search Console HTML verification file: `public/googled6e8611648213367.html` (added 2026-10-09).
   **Never delete or edit it**; removing it un-verifies the property. The `verification.google` meta tag
   in `layout.tsx` stays too.
@@ -670,9 +669,10 @@ statements, URLs or redirects, and DNS or environment settings.
 **Failed production deploy:** if the production deploy fails after a merge, revert the merge commit on
 `main` immediately and tell the owner.
 
-**Known limits of the Claude Code cloud sandbox** (as of 2026-10-06):
-- Its network policy blocks `odysense.com` and `*.vercel.app`, so production pages can't be fetched
-  directly. Confirm the Vercel commit status on `main`, check that the merged tree matches what was
-  tested, and verify the pages against a local `npm run build` of that commit. Ask the owner to
-  spot-check the live URLs.
+**Claude Code cloud sandbox** (network updated 2026-12-15):
+- The owner's cloud environment ("Odyssey") has **unrestricted** network access since 2026-12-15 (owner's
+  choice, kept open after the Sellbird test), so production pages can be fetched directly: after a deploy,
+  `curl` the affected `https://odysense.com/...` pages as well as checking the Vercel commit status on `main`.
+  Outbound requests still go through the sandbox's HTTPS proxy, so tools that ignore proxy settings (such
+  as Sellbird's website reader) can't reach the internet from here.
 - The git proxy refuses branch deletion (HTTP 403), so the owner deletes merged branches on GitHub.
